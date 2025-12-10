@@ -1,0 +1,62 @@
+.tableHeader {
+  background: var(--table-header) !important;
+  color: white !important;
+  font-size: 14px;
+  border: 1px solid black;
+}
+
+.tableHeaderMetric {
+  min-width: 150px;
+}
+
+.tableHeaderDate {
+  min-width: 100px;
+}
+
+.tableHeaderDescription {
+  min-width: 200px;
+}
+
+.tableCell {
+  font-size: 14px;
+  border: 1px solid black;
+}
+
+.descriptionCell {
+  font-size: 12px;
+}
+
+.highlight {
+  background-color: var(--highlihghtedCell) !important;
+}
+
+.cardTitle {
+  font-size: 16px;
+  text-transform: capitalize;
+  color: black;
+}
+
+/* GA4-like shared styles for highlighted cells, metric value and trend colors */
+.highlightedCell {
+  background-color: var(--highlihghtedCell) !important;
+}
+
+.metricValue {
+  margin-bottom: 20px;
+  font-size: 35px;
+}
+
+.positiveTrend {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.negativeTrend {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.neutralTrend {
+  color: #6c757d;
+  font-weight: bold;
+}

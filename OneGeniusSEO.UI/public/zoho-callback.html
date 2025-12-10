@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Zoho OAuth Callback</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        function parseQuery(qs) {
+          const params = {};
+          const parts = qs.replace(/^\?/, '').split('&').filter(Boolean);
+          parts.forEach(function(p){
+            const [k,v] = p.split('=');
+            params[decodeURIComponent(k)] = v ? decodeURIComponent(v) : '';
+          });
+          return params;
+        }
+
+        const params = parseQuery(window.location.search);
+        const hashParams = parseQuery(window.location.hash.replace(/^#/, '?'));
+        const data = Object.assign({}, params, hashParams);
+
+        const code = data.code || null;
+        const state = data.state || null;
+        const error = data.error || null;
+
+        try {
+          if (window.opener && !window.opener.closed) {
+            // Post a message back to opener with provider identifier
+            window.opener.postMessage({ provider: 'zoho', code: code, state: state, error: error }, window.location.origin);
+          }
+        } catch (err) {
+          console.error('Error posting message to opener', err);
+        }
+
+        // Give the opener a moment to receive message then close
+        setTimeout(function () {
+          window.close();
+        }, 500);
+      })();
+    </script>
+    <p>Processing authentication... you can close this window.</p>
+  </body>
+</html>
